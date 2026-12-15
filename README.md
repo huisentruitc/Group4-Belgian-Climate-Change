@@ -1,80 +1,150 @@
 # Group 4 — Belgian Climate Change and Extreme Temperatures
 
-**Environmental Programming — Project 4**
+**Environmental Programming — Assignment 4 (2026–2027)**
 
-Research question: **Would these temperatures happen in a world without climate change?**
+**Research question:** Would these temperatures happen in a world without climate change?
 
-## Goals
-1. **Explore:** Investigate spatial and temporal patterns of extreme temperatures across Belgium.
-2. **Detect:** Assess whether the hottest days are getting hotter and identify spatial differences in warming.
-3. **Attribute:** Estimate how climate change affected an extreme event's intensity and probability, using the assignment's statistical attribution approach.
+This project analyses daily maximum temperatures in Belgium from 1960 to 2024. The detection analysis investigates temporal trends and spatial patterns in annual temperature extremes. The attribution analysis applies the observation-based statistical method specified in the assignment to compare an exceptionally hot event with a moderate event.
 
-## Data
-- **Monthly climate grids:** `climategrid_YYYYMM.csv`, supplied separately to group members. The full raw dataset is **not on GitHub**.
-- **Administrative boundaries:** Natural Earth Admin-1 shapefile components are in the repository; keep the `.shp`, `.shx`, `.dbf`, `.prj`, and `.cpg` files together.
-- **GMST series:** Still to be identified for the attribution model.
-- **Pixel coordinates:** The monthly CSVs have a `pixel_id` but not latitude/longitude. A pixel-to-location reference is still required for maps.
+## Project files
 
-The monthly CSVs use **semicolons (`;`)** as separators and contain temperature, precipitation and other meteorological columns. The first script imports only the five fields needed for temperature analysis.
+| File | Purpose |
+| --- | --- |
+| [Climate_Belgium_English.py](Climate_Belgium_English.py) | Main standalone Python script; implements Tasks 1–14. |
+| [Group4_Climate_Change_Belgium.ipynb](Group4_Climate_Change_Belgium.ipynb) | Main Jupyter tutorial, with code, figures, methodology and documentation. |
+| [environment.yml](environment.yml) | Conda environment for the script and notebook. |
+| [gmst_berkeley_preindustrial.csv](gmst_berkeley_preindustrial.csv) | Provided Berkeley Earth GMST anomaly series, 1850–2024. |
+| `ne_10m_admin_1_states_provinces.*` | Provided Natural Earth administrative boundaries; optional map enhancement. |
+| [A4_ClimateChange_Belgium_Alyde.pdf](A4_ClimateChange_Belgium_Alyde.pdf) | Assignment instructions. |
+| [Background formulas.pdf](Background%20formulas.pdf) | Statistical attribution formulas. |
+| `combineddata.py`, `workingcode.py` | Earlier development scripts; not the recommended entry points. |
 
-## Task 1 — Combine the monthly files (completed locally)
+Use the notebook with the exact filename shown above, not the temporary `.~` notebook copy.
 
-Script: **[`combineddata.py`](combineddata.py)**
+## Required input data
 
-- Selects **January 1960 through December 2024** (inclusive), **780 CSV files**.
-- Reads only `pixel_id`, `day`, `temp_max`, `temp_min` and `temp_avg`.
-- Uses memory-saving types and parses dates.
-- Checks for missing monthly filenames.
-- Concatenates the files into a pandas DataFrame named `data`.
-- Prints the number of rows, date range, pixel/day counts, memory use, and non-missing temperature counts.
+- **RMI daily gridded climate data:** 780 monthly semicolon-delimited files, from `climategrid_196001.csv` through `climategrid_202412.csv`. Obtain them from the original approved course source or the [RMI open data platform](https://opendata.meteo.be/download) (academic-user access may be required). The full raw data are not included in this repository.
+- **RMI pixel metadata:** `climategrid_pixel_metadata.csv`, supplied with the climate grid data. It links pixel IDs to latitude and longitude and is required for Tasks 7 and 9. It is not currently tracked in this repository.
+- **GMST:** `gmst_berkeley_preindustrial.csv`, included here. The course-provided series represents a four-year running mean of global mean surface temperature anomalies relative to 1850–1900.
+- **Natural Earth:** The provided shapefile components are included. Keep the .shp, .shx, .dbf, .prj and .cpg files together. The current maps use RMI pixel coordinates rather than shapefile overlays.
 
-Verified in Spyder on the original course data: **32,289,120 rows × 5 columns**. The script does **not** write the combined DataFrame to disk; `data` lives in the running Python session.
+Keep the large climate data and metadata in the ignored local `climateGrid/` directory, unless the group agrees on a different local layout. Do not commit the complete raw or combined datasets. Check the course and data-provider permissions before distributing any additional input data.
 
-## How each group member runs the script
+## Installation
 
-1. Clone this repository using GitHub Desktop.
-2. Obtain the original `climategrid_YYYYMM.csv` files from the approved class/group source, separately from GitHub.
-3. Make a folder named `climateGrid` **inside the local repository**, beside `combineddata.py`:
-   
+1. Clone the repository using GitHub Desktop, or:
+
+   ```bash
+   git clone https://github.com/huisentruitc/Group4-Belgian-Climate-Change.git
+   cd Group4-Belgian-Climate-Change
+   ```
+
+2. Extract the climate data and arrange the files as follows:
+
    ```text
    Group4-Belgian-Climate-Change/
-   ├── combineddata.py
-   ├── climateGrid/                  # local only; ignored by Git
-   │   ├── climategrid_196001.csv
-   │   ├── climategrid_196002.csv
-   │   └── ...
-   ├── README.md
-   ├── .gitignore
-   └── ne_10m_admin_1_states_provinces.*
+   ├── Climate_Belgium_English.py
+   ├── Group4_Climate_Change_Belgium.ipynb
+   ├── environment.yml
+   ├── gmst_berkeley_preindustrial.csv
+   ├── ne_10m_admin_1_states_provinces.*
+   └── climateGrid/                       # Local only; ignored by Git
+       ├── climategrid_196001.csv
+       ├── climategrid_196002.csv
+       ├── ...
+       ├── climategrid_202412.csv
+       └── climategrid_pixel_metadata.csv
    ```
-4. Use a Python environment containing `pandas` (and `pathlib`, which is in the standard library).
-5. Open `combineddata.py` in Spyder and run it. It finds data relative to its own file path, so no Windows username or absolute path is needed.
-6. Check `Files selected: 780` and `Data shape: (32289120, 5)`. The script requires the 780 monthly files from 1960–2024.
 
-**Important:** `climateGrid/` is excluded by `.gitignore`. Do not force-add the large raw CSV files or commit the complete combined table. The import is memory intensive; avoid rerunning it unnecessarily.
+3. Open Anaconda Prompt or a terminal with Conda, navigate to the repository root and create the environment:
 
-## Recommended next analysis milestone
+   ```bash
+   conda env create -f environment.yml
+   conda activate belgian-climate
+   ```
 
-- Calculate **annual maximum daily temperature (TXx)** per pixel for 1960–2024, giving up to **1,360 × 65 = 88,400** pixel-year values.
-- Summarize when the most extreme temperatures occurred and how the distribution evolved.
-- Confirm how `pixel_id` maps to spatial coordinates before plotting temperature values against the Natural Earth boundaries.
-- For detection, assess time trends and appropriate uncertainty.
-- For attribution, apply the supplied GMST regression and event-probability formulas; obtain and document the required GMST data.
+   If the environment already exists, update it instead:
 
-These are recommended next steps, not a substitute for the detailed assignment instructions.
+   ```bash
+   conda env update -n belgian-climate -f environment.yml
+   conda activate belgian-climate
+   ```
 
-## Reproducibility and deliverables
-As work progresses, add:
-- Python scripts for exploration, detection and attribution
-- A Jupyter notebook explaining how to run the analysis
-- A Conda `environment.yml`
-- Figures and a code flowchart
-- Small sample input data, if appropriate and redistribution is permitted
-- Dataset provenance, assumptions, results and citations
+4. Verify the imports:
 
-**Assignment submission:** 21 December 2026 — open-access GitHub repository link, according to the assignment instructions. The repository is currently **private**; it must be made public before submission if required by the course.
+   ```bash
+   python -c "import numpy, pandas, xarray, matplotlib, scipy, pymannkendall, ipykernel; print('All imports successful')"
+   ```
 
-## Working together
-Each collaborator should clone the repository and get access to the raw dataset separately. Create a **feature branch** for a new component, commit small changes, push the branch, and open a **pull request** for review before merging into `main`. Use GitHub Issues to coordinate tasks and questions.
+The environment targets Python 3.11. The updated environment specification has not yet been verified by a clean Conda installation. No separate installation of pathlib is required; it belongs to Python's standard library. GeoPandas is not required by the current code; install it only if implementing optional boundary overlays.
 
-This repository is a work in progress; the exploration, detection, attribution and final deliverables are not all implemented yet.
+## Running the project
+
+### Standalone Python script (recommended for the full Tasks 1–14 workflow)
+
+From the repository root with the environment activated:
+
+```bash
+python Climate_Belgium_English.py
+```
+
+The script searches for the monthly data, pixel metadata and GMST CSV. If a file is not found, it prompts for its path. It reads the three required columns (`pixel_id`, `day`, `temp_max`) and converts the table to an xarray DataArray. Close plot windows as needed for execution to continue.
+
+### Jupyter tutorial
+
+Launch JupyterLab from the same activated environment:
+
+```bash
+jupyter lab
+```
+
+Open `Group4_Climate_Change_Belgium.ipynb` in the repository root and select the Python kernel associated with `belgian-climate`. If needed, register it using:
+
+```bash
+python -m ipykernel install --user --name belgian-climate --display-name "Python (belgian-climate)"
+```
+
+Run the cells sequentially, providing the paths to the RMI metadata and GMST CSV when prompted. Keep the monthly files under `climateGrid/` in the repository root: the current Task 1 notebook cell uses that location even if the earlier configuration is changed. Loading and reshaping the full dataset requires substantial RAM; avoid rerunning the import unnecessarily.
+
+A clean-kernel execution is still required after the notebook fixes listed below.
+
+## Analysis workflow
+
+| Tasks | Analysis |
+| --- | --- |
+| 1–2 | Combine monthly temperature observations and reshape to a day-by-pixel xarray DataArray. |
+| 3–4 | Compute Belgium-wide daily spatial mean maximum temperature, then the annual maximum (TXx) and its date; plot the annual series. |
+| 5–6 | Mann-Kendall trend test at the 5% significance level; Sen's slope and trend line. |
+| 7 | Map spatial changes in annual pixel-level TXx. The notebook compares 1961–1990 with 1991–2020 (°C); the English script calculates per-pixel Sen's slopes (°C/decade). Both are permitted methods, but their units and interpretation differ. |
+| 8–9 | Select the exceptionally hot event and map daily maximum temperatures on that date. |
+| 10–13 | Fit TXx against GMST excluding the event year, estimate residual spread, visualize the fitted relationship and two normal distributions, and calculate exceedance probabilities, return periods, probability ratio and intensity shift. |
+| 14 | Select a moderate TXx event, repeat Tasks 8–13 and compare the results. |
+
+The attribution analysis assumes a linear shift in the mean of a normal distribution with constant residual variance. It is a first observation-based estimate under the assignment's prescribed model, not a full climate-model attribution study. Very long estimated return periods require particular caution.
+
+## Validation and current status
+
+The saved notebook outputs report 780 monthly files, a combined three-column table of 32,289,120 rows, a DataArray of 23,742 days by 1,360 pixels and 65 annual TXx values. These outputs are useful checks for a run using the original course dataset.
+
+As of 15 December 2026:
+
+- The English script contains implementations of Tasks 1–14; a full clean-environment execution against the original dataset is still to be confirmed.
+- The notebook contains saved results through Task 13 and identifies the moderate event in Task 14. Task 10 contains redundant code with an undefined variable; Task 14 still needs its full repeated analysis and comparison in the notebook.
+- The notebook's flowchart, AI-use log, and team contributions need final review. Optional bootstrap uncertainty and GUI tasks are not implemented.
+- Before submission, confirm the regional interpretation for Task 7 and event interpretations for Tasks 13–14, and test both entry points on a fresh clone.
+
+## Collaboration and submission
+
+Use GitHub Desktop to fetch and pull the latest changes, work on separate feature branches, and review pull requests before merging into `main`. Avoid editing the same notebook concurrently. The repository is public; do not commit personal data or restricted course material without permission.
+
+The main notebook contains the code flowchart, generative AI disclosure and team contribution table. Keep these accurate and up to date, including actual AI prompts, verification steps and reused-code citations.
+
+**Submission deadline: 21 December 2026.** Send the repository link by email to Elga Salvadore and Alyde Bles, following the assignment instructions.
+
+## References and data sources
+
+- [Royal Meteorological Institute of Belgium — Open Data](https://opendata.meteo.be/download): daily gridded climate observations and pixel metadata.
+- [Berkeley Earth](https://berkeleyearth.org/data/): source of the provided GMST series.
+- [Natural Earth](https://www.naturalearthdata.com/): provided administrative boundary data.
+- Philip, S. et al. (2020). *A protocol for probabilistic extreme event attribution analyses*. Advances in Statistical Climatology, Meteorology and Oceanography, 6, 177–203.
+- Assignment 4 and its accompanying background formulas (see the files listed above).
