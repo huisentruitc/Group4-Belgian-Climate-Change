@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1150" viewBox="0 0 1000 1150" role="img" aria-label="C. Reusable attribution functions">
+<title>C. Reusable attribution functions</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#52616D"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial, DejaVu Sans, sans-serif"><text x="35" y="44" font-size="27" font-weight="700" fill="#263645">C. Reusable attribution functions</text><text x="35" y="73" font-size="17" fill="#52616D">Tasks 9–13  |  called individually for extreme event and via attribution() for selected event</text>
+<polyline points="350,143.0 350,165.0" fill="none" stroke="#52616D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="350,223.0 350,250.0" fill="none" stroke="#52616D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="350,318.0 350,349.0" fill="none" stroke="#52616D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="350,415.0 350,441.0" fill="none" stroke="#52616D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="350,507.0 350,531.0" fill="none" stroke="#52616D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="350,597.0 350,623.0" fill="none" stroke="#52616D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="350,689.0 350,715.0" fill="none" stroke="#52616D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="350,781.0 350,807.0" fill="none" stroke="#52616D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="350,873.0 350,899.0" fill="none" stroke="#52616D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="350,965.0 350,992.0" fill="none" stroke="#52616D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="350,1054.0 350,1078.0" fill="none" stroke="#52616D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="532.5,284 610.0,284" fill="none" stroke="#52616D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="532.5,656 610.0,656" fill="none" stroke="#52616D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="532.5,748 610.0,748" fill="none" stroke="#52616D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="532.5,840 610.0,840" fill="none" stroke="#52616D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="532.5,932 610.0,932" fill="none" stroke="#52616D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="232.5" y="97.0" width="235" height="46" rx="23.0" fill="#DDB86B"/>
+<text x="350" y="126" font-size="18" text-anchor="middle" fill="#263645">Begin event analysis</text>
+<polygon points="184.5,165.0 532.5,165.0 515.5,223.0 167.5,223.0" fill="#326B71"/>
+<text x="350" y="189" font-size="18" text-anchor="middle" fill="#FFFFFF">Event inputs: year, day, temp</text>
+<text x="350" y="211" font-size="18" text-anchor="middle" fill="#FFFFFF">and event_type</text>
+<rect x="167.5" y="250.0" width="365" height="68" rx="2" fill="#234767"/>
+<path d="M 181.5 250.0 V 318.0" stroke="white" stroke-opacity=".75" stroke-width="1.7"/>
+<path d="M 518.5 250.0 V 318.0" stroke="white" stroke-opacity=".75" stroke-width="1.7"/>
+<text x="350" y="279" font-size="18" text-anchor="middle" fill="#FFFFFF">Task 9: plot_event_map()</text>
+<text x="350" y="301" font-size="18" text-anchor="middle" fill="#FFFFFF">Select day from temp_max_xr</text>
+<polygon points="627.0,252.0 940.0,252.0 923.0,316.0 610.0,316.0" fill="#326B71"/>
+<text x="775" y="279" font-size="18" text-anchor="middle" fill="#FFFFFF">Match pixel IDs and coordinates;</text>
+<text x="775" y="301" font-size="18" text-anchor="middle" fill="#FFFFFF">display event-day map</text>
+<rect x="167.5" y="349.0" width="365" height="66" rx="2" fill="#234767"/>
+<path d="M 181.5 349.0 V 415.0" stroke="white" stroke-opacity=".75" stroke-width="1.7"/>
+<path d="M 518.5 349.0 V 415.0" stroke="white" stroke-opacity=".75" stroke-width="1.7"/>
+<text x="350" y="377" font-size="18" text-anchor="middle" fill="#FFFFFF">Task 10: fit_attribution(year)</text>
+<text x="350" y="399" font-size="18" text-anchor="middle" fill="#FFFFFF">Exclude event year from fit data</text>
+<rect x="167.5" y="441.0" width="365" height="66" rx="2" fill="#234767"/>
+<text x="350" y="469" font-size="18" text-anchor="middle" fill="#FFFFFF">Fit TXx against GMST;</text>
+<text x="350" y="491" font-size="18" text-anchor="middle" fill="#FFFFFF">calculate α, μ₀ and residuals</text>
+<rect x="167.5" y="531.0" width="365" height="66" rx="2" fill="#234767"/>
+<text x="350" y="559" font-size="18" text-anchor="middle" fill="#FFFFFF">Calculate σ; obtain event GMST;</text>
+<text x="350" y="581" font-size="18" text-anchor="middle" fill="#FFFFFF">calculate μ₁ = μ₀ + α × GMST</text>
+<rect x="167.5" y="623.0" width="365" height="66" rx="2" fill="#234767"/>
+<path d="M 181.5 623.0 V 689.0" stroke="white" stroke-opacity=".75" stroke-width="1.7"/>
+<path d="M 518.5 623.0 V 689.0" stroke="white" stroke-opacity=".75" stroke-width="1.7"/>
+<text x="350" y="651" font-size="18" text-anchor="middle" fill="#FFFFFF">Task 11: plot_regression()</text>
+<text x="350" y="673" font-size="18" text-anchor="middle" fill="#FFFFFF">Plot fitted line, ±2σ band and event</text>
+<polygon points="627.0,625.0 940.0,625.0 923.0,687.0 610.0,687.0" fill="#326B71"/>
+<text x="775" y="662" font-size="18" text-anchor="middle" fill="#FFFFFF">Display regression figure</text>
+<rect x="167.5" y="715.0" width="365" height="66" rx="2" fill="#234767"/>
+<text x="350" y="743" font-size="18" text-anchor="middle" fill="#FFFFFF">Evaluate |temp − μ₁| ≤ 2σ;</text>
+<text x="350" y="765" font-size="18" text-anchor="middle" fill="#FFFFFF">return Boolean within_band</text>
+<polygon points="627.0,717.0 940.0,717.0 923.0,779.0 610.0,779.0" fill="#326B71"/>
+<text x="775" y="754" font-size="18" text-anchor="middle" fill="#FFFFFF">Print True or False</text>
+<rect x="167.5" y="807.0" width="365" height="66" rx="2" fill="#234767"/>
+<path d="M 181.5 807.0 V 873.0" stroke="white" stroke-opacity=".75" stroke-width="1.7"/>
+<path d="M 518.5 807.0 V 873.0" stroke="white" stroke-opacity=".75" stroke-width="1.7"/>
+<text x="350" y="835" font-size="18" text-anchor="middle" fill="#FFFFFF">Task 12: plot_distributions()</text>
+<text x="350" y="857" font-size="18" text-anchor="middle" fill="#FFFFFF">Evaluate two normal densities</text>
+<polygon points="627.0,809.0 940.0,809.0 923.0,871.0 610.0,871.0" fill="#326B71"/>
+<text x="775" y="835" font-size="18" text-anchor="middle" fill="#FFFFFF">Display distributions, event</text>
+<text x="775" y="857" font-size="18" text-anchor="middle" fill="#FFFFFF">marker and ΔI annotation</text>
+<rect x="167.5" y="899.0" width="365" height="66" rx="2" fill="#234767"/>
+<path d="M 181.5 899.0 V 965.0" stroke="white" stroke-opacity=".75" stroke-width="1.7"/>
+<path d="M 518.5 899.0 V 965.0" stroke="white" stroke-opacity=".75" stroke-width="1.7"/>
+<text x="350" y="927" font-size="18" text-anchor="middle" fill="#FFFFFF">Task 13: calculate_metrics()</text>
+<text x="350" y="949" font-size="18" text-anchor="middle" fill="#FFFFFF">Compute p₁, p₀, T₁, T₀, PR and ΔI</text>
+<polygon points="627.0,901.0 940.0,901.0 923.0,963.0 610.0,963.0" fill="#326B71"/>
+<text x="775" y="938" font-size="18" text-anchor="middle" fill="#FFFFFF">Print attribution metrics</text>
+<rect x="167.5" y="992.0" width="365" height="62" rx="2" fill="#234767"/>
+<text x="350" y="1018" font-size="18" text-anchor="middle" fill="#FFFFFF">Return metrics dictionary</text>
+<text x="350" y="1040" font-size="18" text-anchor="middle" fill="#FFFFFF">(to hot_results or moderate_results)</text>
+<rect x="225.0" y="1078.0" width="250" height="46" rx="23.0" fill="#DDB86B"/>
+<text x="350" y="1107" font-size="18" text-anchor="middle" fill="#263645">Return to main workflow</text>
+</g></svg>
