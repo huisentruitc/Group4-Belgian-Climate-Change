@@ -1,0 +1,13 @@
+## Code Flowcharts
+
+### A. Data Preparation and Detection
+
+![Flowchart A: Data preparation and detection](figures/detection_flowchart.svg)
+
+### B. Main Attribution Workflow
+
+![Flowchart B: Main attribution workflow](figures/attribution_workflow.svg)
+
+### C. Reusable Attribution Functions
+
+![Flowchart C: Reusable attribution functions](figures/attribution_function.svg)

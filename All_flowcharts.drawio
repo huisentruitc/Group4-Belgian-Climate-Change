@@ -1,0 +1,437 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="A. Data preparation and detection" id="detection_flowchart">
+    <mxGraphModel dx="1000" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="1830" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="A. Data preparation and detection" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fontStyle=1;fontColor=#263645;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="18" width="930" height="36" />
+        </mxCell>
+        <mxCell id="subtitle" value="Configuration and Tasks 1–7  |  notebook execution order" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=17;fontColor=#52616D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="55" width="930" height="30" />
+        </mxCell>
+        <mxCell id="start" value="Start" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#263645;fillColor=#DDB86B;strokeColor=#DDB86B;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="275.0" y="97.0" width="150" height="46" />
+        </mxCell>
+        <mxCell id="config" value="Import libraries; configure folder,&lt;br&gt;prefix, start_year and end_year" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#234767;strokeColor=#234767;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="175.0" y="162.0" width="350" height="62" />
+        </mxCell>
+        <mxCell id="folder" value="Climate folder&lt;br&gt;exists?" style="rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#A34D50;strokeColor=#A34D50;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="211.0" y="237.0" width="278" height="100" />
+        </mxCell>
+        <mxCell id="folder_input" value="Print missing folder;&lt;br&gt;enter alternative folder path" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=0.15;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#326B71;strokeColor=#326B71;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="600.0" y="254.0" width="330" height="66" />
+        </mxCell>
+        <mxCell id="years" value="start_year ≤&lt;br&gt;end_year?" style="rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#A34D50;strokeColor=#A34D50;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="211.0" y="355.0" width="278" height="100" />
+        </mxCell>
+        <mxCell id="year_error" value="Raise ValueError;&lt;br&gt;execution interrupted" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#263645;fillColor=#DDB86B;strokeColor=#DDB86B;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="600.0" y="374.0" width="330" height="62" />
+        </mxCell>
+        <mxCell id="files" value="Task 1: Calculate expected count;&lt;br&gt;find and sort monthly CSV files" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#234767;strokeColor=#234767;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="175.0" y="469.5" width="350" height="65" />
+        </mxCell>
+        <mxCell id="count" value="File count equals&lt;br&gt;expected count?" style="rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#A34D50;strokeColor=#A34D50;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="211.0" y="552.0" width="278" height="100" />
+        </mxCell>
+        <mxCell id="count_error" value="Raise ValueError;&lt;br&gt;execution interrupted" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#263645;fillColor=#DDB86B;strokeColor=#DDB86B;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="600.0" y="571.0" width="330" height="62" />
+        </mxCell>
+        <mxCell id="load" value="Read required columns from each&lt;br&gt;CSV; concatenate into df" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#234767;strokeColor=#234767;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="175.0" y="670.0" width="350" height="70" />
+        </mxCell>
+        <mxCell id="pivot" value="Task 2: Pivot by day and pixel;&lt;br&gt;create temp_max_xr" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#234767;strokeColor=#234767;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="175.0" y="765.0" width="350" height="70" />
+        </mxCell>
+        <mxCell id="txx" value="Task 3: Daily spatial mean; annual&lt;br&gt;maximum and hottest date → results" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#234767;strokeColor=#234767;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="175.0" y="860.0" width="350" height="70" />
+        </mxCell>
+        <mxCell id="plot" value="Task 4: Display annual TXx plot" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=0.15;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#326B71;strokeColor=#326B71;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="175.0" y="952.5" width="350" height="55" />
+        </mxCell>
+        <mxCell id="test" value="Task 5: Mann-Kendall test&lt;br&gt;and Sen’s slope" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#234767;strokeColor=#234767;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="175.0" y="1030.5" width="350" height="55" />
+        </mxCell>
+        <mxCell id="sig" value="p &amp;lt; 0.05?" style="rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#A34D50;strokeColor=#A34D50;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="220.0" y="1103.0" width="260" height="94" />
+        </mxCell>
+        <mxCell id="sig_yes" value="Print: trend is&lt;br&gt;statistically significant" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=0.15;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#326B71;strokeColor=#326B71;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="175.0" y="1223.0" width="350" height="58" />
+        </mxCell>
+        <mxCell id="sig_no" value="Print: trend is not&lt;br&gt;statistically significant" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=0.15;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#326B71;strokeColor=#326B71;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="600.0" y="1121.0" width="330" height="58" />
+        </mxCell>
+        <mxCell id="trend" value="Task 6: Calculate trend line;&lt;br&gt;plot with annual TXx" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#234767;strokeColor=#234767;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="175.0" y="1311.0" width="350" height="58" />
+        </mxCell>
+        <mxCell id="spatial" value="Task 7: Per-pixel annual TXx;&lt;br&gt;compare means of two periods" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#234767;strokeColor=#234767;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="175.0" y="1388.0" width="350" height="64" />
+        </mxCell>
+        <mxCell id="meta_input" value="Enter pixel metadata CSV path" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=0.15;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#326B71;strokeColor=#326B71;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="175.0" y="1478.5" width="350" height="55" />
+        </mxCell>
+        <mxCell id="meta" value="Metadata file&lt;br&gt;exists?" style="rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#A34D50;strokeColor=#A34D50;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="211.0" y="1546.0" width="278" height="96" />
+        </mxCell>
+        <mxCell id="meta_error" value="Print invalid file path" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=0.15;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#326B71;strokeColor=#326B71;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="600.0" y="1566.0" width="330" height="56" />
+        </mxCell>
+        <mxCell id="map" value="Load metadata; match pixel IDs;&lt;br&gt;display spatial TXx change map" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#234767;strokeColor=#234767;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="175.0" y="1660.0" width="350" height="64" />
+        </mxCell>
+        <mxCell id="end" value="Continue to diagram B" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#263645;fillColor=#DDB86B;strokeColor=#DDB86B;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="230.0" y="1757.0" width="240" height="46" />
+        </mxCell>
+        <mxCell id="e0" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="start" target="config">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="config" target="folder">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="files" target="count">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="load" target="pivot">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="pivot" target="txx">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="txx" target="plot">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="plot" target="test">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="test" target="sig">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="sig_yes" target="trend">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="trend" target="spatial">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="spatial" target="meta_input">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="meta_input" target="meta">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="map" target="end">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e13" value="No" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="folder" target="folder_input">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=0;entryX=0.75;entryY=0.25;" edge="1" parent="1" source="folder_input" target="folder">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="765" y="235" />
+              <mxPoint x="419.5" y="235" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" value="Yes" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="folder" target="years">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e16" value="No" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="years" target="year_error">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e17" value="Yes" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="years" target="files">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e18" value="No" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="count" target="count_error">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e19" value="Yes" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="count" target="load">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e20" value="Yes" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="sig" target="sig_yes">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e21" value="No" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="sig" target="sig_no">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e22" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="sig_no" target="trend">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="765" y="1340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e23" value="No" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="meta" target="meta_error">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e24" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=0;entryX=1;entryY=0.5;" edge="1" parent="1" source="meta_error" target="meta_input">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="765" y="1506" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e25" value="Yes" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="meta" target="map">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="B. Main attribution workflow" id="attribution_workflow">
+    <mxGraphModel dx="1000" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="1420" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="B. Main attribution workflow" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fontStyle=1;fontColor=#263645;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="18" width="930" height="36" />
+        </mxCell>
+        <mxCell id="subtitle" value="GMST preparation and Tasks 8–14  |  event selection and function reuse" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=17;fontColor=#52616D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="55" width="930" height="30" />
+        </mxCell>
+        <mxCell id="start" value="Continue from diagram A" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#263645;fillColor=#DDB86B;strokeColor=#DDB86B;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="232.5" y="97.0" width="235" height="46" />
+        </mxCell>
+        <mxCell id="path" value="Set default GMST CSV path" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#234767;strokeColor=#234767;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="175.0" y="165.0" width="350" height="56" />
+        </mxCell>
+        <mxCell id="exists" value="GMST file&lt;br&gt;exists?" style="rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#A34D50;strokeColor=#A34D50;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="211.0" y="234.0" width="278" height="100" />
+        </mxCell>
+        <mxCell id="input" value="Enter alternative GMST file path" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=0.15;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#326B71;strokeColor=#326B71;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="600.0" y="253.0" width="330" height="62" />
+        </mxCell>
+        <mxCell id="merge" value="Load and standardize GMST data;&lt;br&gt;merge with annual results" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#234767;strokeColor=#234767;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="175.0" y="357.0" width="350" height="66" />
+        </mxCell>
+        <mxCell id="extreme" value="Task 8: Find record TXx and date;&lt;br&gt;set high_temp, high_day, event_year" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#234767;strokeColor=#234767;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="175.0" y="447.0" width="350" height="66" />
+        </mxCell>
+        <mxCell id="print" value="Print extreme event information" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=0.15;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#326B71;strokeColor=#326B71;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="175.0" y="537.0" width="350" height="56" />
+        </mxCell>
+        <mxCell id="hot" value="Tasks 9–13: Run individual&lt;br&gt;attribution functions (diagram C)" style="shape=process;size=0.055;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#234767;strokeColor=#234767;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="175.0" y="615.0" width="350" height="70" />
+        </mxCell>
+        <mxCell id="store" value="Store hot_results; get valid_years" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#234767;strokeColor=#234767;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="175.0" y="707.5" width="350" height="55" />
+        </mxCell>
+        <mxCell id="year" value="Task 14: Enter selected year" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=0.15;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#326B71;strokeColor=#326B71;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="175.0" y="787.0" width="350" height="56" />
+        </mxCell>
+        <mxCell id="valid" value="Numeric year in&lt;br&gt;valid_years?" style="rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#A34D50;strokeColor=#A34D50;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="211.0" y="856.0" width="278" height="100" />
+        </mxCell>
+        <mxCell id="err" value="Print invalid year message" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=0.15;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#326B71;strokeColor=#326B71;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="600.0" y="878.0" width="330" height="56" />
+        </mxCell>
+        <mxCell id="diff" value="Different from&lt;br&gt;extreme event?" style="rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#A34D50;strokeColor=#A34D50;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="211.0" y="975.0" width="278" height="100" />
+        </mxCell>
+        <mxCell id="same" value="Print: select a different year" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=0.15;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#326B71;strokeColor=#326B71;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="600.0" y="995.0" width="330" height="60" />
+        </mxCell>
+        <mxCell id="selected" value="Extract moderate_day and&lt;br&gt;moderate_temp from combined" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#234767;strokeColor=#234767;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="175.0" y="1097.0" width="350" height="66" />
+        </mxCell>
+        <mxCell id="run" value="Call attribution() (diagram C);&lt;br&gt;store moderate_results" style="shape=process;size=0.055;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#234767;strokeColor=#234767;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="175.0" y="1187.0" width="350" height="66" />
+        </mxCell>
+        <mxCell id="compare" value="Display comparison of metrics" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=0.15;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#326B71;strokeColor=#326B71;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="175.0" y="1279.0" width="350" height="56" />
+        </mxCell>
+        <mxCell id="end" value="End" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#263645;fillColor=#DDB86B;strokeColor=#DDB86B;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="275.0" y="1357.0" width="150" height="46" />
+        </mxCell>
+        <mxCell id="e0" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="start" target="path">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="path" target="exists">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="merge" target="extreme">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="extreme" target="print">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="print" target="hot">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="hot" target="store">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="store" target="year">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="year" target="valid">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="selected" target="run">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="run" target="compare">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="compare" target="end">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e11" value="No" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="exists" target="input">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=0;entryX=0.75;entryY=0.25;" edge="1" parent="1" source="input" target="exists">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="765" y="230" />
+              <mxPoint x="419.5" y="230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" value="Yes" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="exists" target="merge">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e14" value="No" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="valid" target="err">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e15" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=0;entryX=1;entryY=0.5;" edge="1" parent="1" source="err" target="year">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="765" y="815" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e16" value="Yes" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="valid" target="diff">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e17" value="No" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="diff" target="same">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e18" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="same" target="year">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="963" y="1025" />
+              <mxPoint x="963" y="795" />
+              <mxPoint x="555" y="795" />
+              <mxPoint x="555" y="815" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e19" value="Yes" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="diff" target="selected">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="C. Reusable attribution functions" id="attribution_function">
+    <mxGraphModel dx="1000" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="1150" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="C. Reusable attribution functions" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=27;fontStyle=1;fontColor=#263645;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="18" width="930" height="36" />
+        </mxCell>
+        <mxCell id="subtitle" value="Tasks 9–13  |  called individually for extreme event and via attribution() for selected event" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=17;fontColor=#52616D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35" y="55" width="930" height="30" />
+        </mxCell>
+        <mxCell id="start" value="Begin event analysis" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#263645;fillColor=#DDB86B;strokeColor=#DDB86B;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="232.5" y="97.0" width="235" height="46" />
+        </mxCell>
+        <mxCell id="args" value="Event inputs: year, day, temp&lt;br&gt;and event_type" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=0.15;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#326B71;strokeColor=#326B71;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="167.5" y="165.0" width="365" height="58" />
+        </mxCell>
+        <mxCell id="map" value="Task 9: plot_event_map()&lt;br&gt;Select day from temp_max_xr" style="shape=process;size=0.055;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#234767;strokeColor=#234767;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="167.5" y="250.0" width="365" height="68" />
+        </mxCell>
+        <mxCell id="map_out" value="Match pixel IDs and coordinates;&lt;br&gt;display event-day map" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=0.15;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#326B71;strokeColor=#326B71;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="610.0" y="252.0" width="330" height="64" />
+        </mxCell>
+        <mxCell id="fit" value="Task 10: fit_attribution(year)&lt;br&gt;Exclude event year from fit data" style="shape=process;size=0.055;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#234767;strokeColor=#234767;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="167.5" y="349.0" width="365" height="66" />
+        </mxCell>
+        <mxCell id="ols" value="Fit TXx against GMST;&lt;br&gt;calculate α, μ₀ and residuals" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#234767;strokeColor=#234767;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="167.5" y="441.0" width="365" height="66" />
+        </mxCell>
+        <mxCell id="sigma" value="Calculate σ; obtain event GMST;&lt;br&gt;calculate μ₁ = μ₀ + α × GMST" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#234767;strokeColor=#234767;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="167.5" y="531.0" width="365" height="66" />
+        </mxCell>
+        <mxCell id="reg" value="Task 11: plot_regression()&lt;br&gt;Plot fitted line, ±2σ band and event" style="shape=process;size=0.055;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#234767;strokeColor=#234767;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="167.5" y="623.0" width="365" height="66" />
+        </mxCell>
+        <mxCell id="regout" value="Display regression figure" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=0.15;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#326B71;strokeColor=#326B71;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="610.0" y="625.0" width="330" height="62" />
+        </mxCell>
+        <mxCell id="band" value="Evaluate |temp − μ₁| ≤ 2σ;&lt;br&gt;return Boolean within_band" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#234767;strokeColor=#234767;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="167.5" y="715.0" width="365" height="66" />
+        </mxCell>
+        <mxCell id="bandout" value="Print True or False" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=0.15;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#326B71;strokeColor=#326B71;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="610.0" y="717.0" width="330" height="62" />
+        </mxCell>
+        <mxCell id="dist" value="Task 12: plot_distributions()&lt;br&gt;Evaluate two normal densities" style="shape=process;size=0.055;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#234767;strokeColor=#234767;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="167.5" y="807.0" width="365" height="66" />
+        </mxCell>
+        <mxCell id="distout" value="Display distributions, event&lt;br&gt;marker and ΔI annotation" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=0.15;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#326B71;strokeColor=#326B71;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="610.0" y="809.0" width="330" height="62" />
+        </mxCell>
+        <mxCell id="metrics" value="Task 13: calculate_metrics()&lt;br&gt;Compute p₁, p₀, T₁, T₀, PR and ΔI" style="shape=process;size=0.055;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#234767;strokeColor=#234767;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="167.5" y="899.0" width="365" height="66" />
+        </mxCell>
+        <mxCell id="metricout" value="Print attribution metrics" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=0.15;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#326B71;strokeColor=#326B71;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="610.0" y="901.0" width="330" height="62" />
+        </mxCell>
+        <mxCell id="return" value="Return metrics dictionary&lt;br&gt;(to hot_results or moderate_results)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#FFFFFF;fillColor=#234767;strokeColor=#234767;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="167.5" y="992.0" width="365" height="62" />
+        </mxCell>
+        <mxCell id="end" value="Return to main workflow" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=18;fontColor=#263645;fillColor=#DDB86B;strokeColor=#DDB86B;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="225.0" y="1078.0" width="250" height="46" />
+        </mxCell>
+        <mxCell id="e0" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="start" target="args">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="args" target="map">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="map" target="fit">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="fit" target="ols">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="ols" target="sigma">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="sigma" target="reg">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="reg" target="band">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="band" target="dist">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="dist" target="metrics">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="metrics" target="return">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="return" target="end">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="map" target="map_out">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="reg" target="regout">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e13" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="band" target="bandout">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="dist" target="distout">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e15" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#52616D;fontColor=#263645;fontSize=16;labelBackgroundColor=#FFFFFF;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="metrics" target="metricout">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
