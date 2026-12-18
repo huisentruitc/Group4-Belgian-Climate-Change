@@ -11,6 +11,7 @@ dependencies:
   - scipy
   - jupyterlab
   - ipykernel
+  - ipywidgets
   - pip
   - pip:
       - pymannkendall
