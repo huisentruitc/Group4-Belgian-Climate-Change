@@ -13,8 +13,8 @@ from scipy.stats import norm
 START_YEAR = 1960
 END_YEAR = 2024
 
-# Uses the script's folder when run as a file, or the current working directory in interactive mode.
-BASE_DIR = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd()
+# Resolve the repository root from Scripts/ or start an interactive session in the root.
+BASE_DIR = Path(__file__).resolve().parents[1] if "__file__" in globals() else Path.cwd()
 
 
 def find_file(search_dirs, pattern, prompt_label):

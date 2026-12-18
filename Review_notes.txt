@@ -1,9 +1,0 @@
-DRAFT FOR GROUP REVIEW
-
-These diagrams document the revised notebook code discussed on 15 December 2026 (not the older GitHub notebook). Check against your locally tested notebook before submitting. The comparison table is assumed to be included. The optional bootstrap and GUI are not represented.
-
-The diagrams use gold terminal nodes, blue processing/function nodes, red decision diamonds, and teal input/output parallelograms. Double-lined blue nodes mark function calls. Task 11 evaluates and prints a Boolean; it does not branch into two separate computational paths. File-count validation checks the number of files, not their individual uniqueness. Error terminals mean interruption of the current notebook execution, not closing Jupyter.
-
-Extract the ZIP into the repository root; the figures folder contains the SVG images and editable draw.io sources. The all-in-one draw.io file is also editable in diagrams.net. Copy Notebook_markdown.txt into a Markdown cell. If you edit any diagram, export the updated SVG over its original SVG.
-
-AI assistance: ChatGPT prepared graphical documentation based on the code revisions discussed in chat. Group members should verify the diagrams against the actual notebook and record the assistance in the transparency log.
