@@ -17,8 +17,7 @@ data/processed/
 .venv/
 venv/
 
-# Large climate data
-climateGrid/
+# Large climate archive
 climateGrid.tar.gz
 
 # Redundant shapefile archive

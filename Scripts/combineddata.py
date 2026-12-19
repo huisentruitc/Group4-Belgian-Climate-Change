@@ -13,7 +13,7 @@ import numpy as np
 # TASK 1: Combine monthly climate data (1960–2024)
 
 # 1. Locate the data folder
-folder = Path(r"E:\BELGIUM\VUB\FIRST_YEAR\FIRST_SEMESTER\ENVIROMENTAL_PROGRAMMING\Project\climateGrid\climateGrid")#.resolve().parent / "climateGrid"
+folder = (Path(__file__).resolve().parents[1] if "__file__" in globals() else Path.cwd()) / "climateGrid"
 
 if not folder.is_dir():
     raise FileNotFoundError(f"Data folder not found: {folder}")
