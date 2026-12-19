@@ -39,18 +39,15 @@ temp_max_array = df.set_index(["day", "pixel_id"])["temp_max"].to_xarray().astyp
 
 #%%
 #TASK 3: Find the hottest day
-daily_mean = temp_max_array.mean(dim = "pixel_id")  
-dates = pd.to_datetime(np.unique(df["day"]))        
+daily_mean = temp_max_array.mean(dim="pixel_id")
 
 rows = []
 for year in range(start_year, end_year + 1):
-    temps = daily_mean[dates.year == year]          
-    days = dates[dates.year == year]                
-    i = temps.argmax().item()                          
-
+    temps = daily_mean.sel(day=str(year))
+    hottest = temps.idxmax("day")           
     rows.append({"Year": year,
-                 "Hottest_day": days[i].date(),
-                 "TXx": temps[i].item()})
+                 "Hottest_day": pd.Timestamp(hottest.values).date(),
+                 "TXx": temps.max().item()})
 
 results = pd.DataFrame(rows)
 print(results.to_string(index=False))
@@ -90,21 +87,17 @@ plt.show()
 #TASK 7: Map of TXx changes in Belgium
 
 # 1. Find the highest temperature for each pixel and year
-df["year"] = df["day"].dt.year
+annual = temp_max_array.groupby("day.year").max("day")
 
-annual = df.groupby(["year", "pixel_id"])["temp_max"].max().reset_index()
-
-# 2. Calculate average TXx for two 30-year periods
+# 2. Calculate average TXx for the two periods
 mid_year = (start_year + end_year) // 2
 
-old = annual[annual["year"].between(start_year, mid_year)]
-new = annual[annual["year"].between(mid_year + 1, end_year)]
-
-old_mean = old.groupby("pixel_id")["temp_max"].mean()
-new_mean = new.groupby("pixel_id")["temp_max"].mean()
+old_mean = annual.sel(year=slice(start_year, mid_year)).mean("year")
+new_mean = annual.sel(year=slice(mid_year + 1, end_year)).mean("year")
 
 # 3. Calculate temperature change
-change = new_mean - old_mean
+change = (new_mean - old_mean).to_series()
+
 
 # 4. Read pixel coordinates from metadata
 # 4a. Read pixel coordinates from metadata
@@ -128,7 +121,7 @@ while True:
 # Natural Earth stores the country name in the 'admin' column
 country_col = "admin" if "admin" in world_provinces.columns else "ADMIN"
 provinces = world_provinces[world_provinces[country_col] == "Belgium"]
-belgium = provinces.dissolve()          # merge all provinces -> national outline
+belgium = provinces.dissolve()          
 
 # 5. Add temperature changes to coordinates
 metadata["change"] = metadata["PIXEL_ID"].map(change)
@@ -184,9 +177,8 @@ def attribution(temp, day, event_type):
     print("Temperature:", f"{temp:,.2f}", "°C")
     
     # TASK 9: Map of the event temperature
-    day_data = df[df["day"] == pd.to_datetime(day)]
-
-    temperature_map = metadata["PIXEL_ID"].map(day_data.set_index("pixel_id")["temp_max"])
+    temperature_map = metadata["PIXEL_ID"].map(
+        temp_max_array.sel(day=pd.to_datetime(day)).to_series())
 
     plot_map(temperature_map,
          "Maximum temperature [°C]",
@@ -273,8 +265,8 @@ def attribution(temp, day, event_type):
     print("Mu0:", f"{mu0:,.2f}")
     print("Mu1:", f"{mu1:,.2f}")
     print("Sigma:", f"{sigma:,.2f}")
-    print("Probability today:", f"{p1*100:,.2f}", "%")
-    print("Probability pre-industrial:", f"{p0*100:,.2f}", "%")
+    print("Event-year probability:", f"{p1:.2e}")
+    print("Pre-industrial probability:", f"{p0:.2e}")
     print("Return period today:", f"{T1:,.2f}", "years")
     print("Return period pre-industrial:", f"{T0:,.2f}", "years")
     print("Probability ratio:", f"{PR:,.2f}")
@@ -287,7 +279,7 @@ high_temp = results["TXx"].max()
 
 high_day = results[results["TXx"] == high_temp]["Hottest_day"].values[0]
 
-hot_results = attribution(high_temp, high_day, "Exeptionally hot event")
+hot_results = attribution(high_temp, high_day, "Exceptionally hot event")
 
 #%%
 # TASK 14: Request a year from the user and repeat Tasks 8–13
