@@ -1,17 +1,13 @@
-name: belgian-climate
+name: txx-belgium
 channels:
   - conda-forge
-  - defaults
 dependencies:
   - python=3.11
   - numpy
   - pandas
-  - xarray
-  - matplotlib
   - scipy
-  - jupyterlab
-  - ipykernel
-  - ipywidgets
-  - pip
-  - pip:
-      - pymannkendall
+  - matplotlib
+  - xarray          # needed for .to_xarray() in Task 2
+  - geopandas       # province borders in Task 7
+  - pymannkendall   # Mann-Kendall test and Sen's slope in Task 5
+  - spyder          # optional: remove if you use another editor
