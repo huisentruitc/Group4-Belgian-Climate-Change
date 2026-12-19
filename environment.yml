@@ -10,4 +10,8 @@ dependencies:
   - xarray          # needed for .to_xarray() in Task 2
   - geopandas       # province borders in Task 7
   - pymannkendall   # Mann-Kendall test and Sen's slope in Task 5
+  - jupyterlab
+  - ipykernel
+  - ipywidgets      # interactive event explorer in JupyterLab
   - spyder          # optional: remove if you use another editor
+
