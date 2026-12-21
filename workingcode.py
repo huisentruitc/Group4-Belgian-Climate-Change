@@ -34,7 +34,7 @@ for year in range(start_year, end_year + 1):
 df = pd.concat(tables, ignore_index=True)
 
 #%%
-#TASK 2: Reshape into a 2D NumPy array with dimensions (day, pixel)
+# TASK 2: Convert to an xarray DataArray with dimensions (day, pixel_id)
 temp_max_array = df.set_index(["day", "pixel_id"])["temp_max"].to_xarray().astype("float64")
 
 #%%
@@ -98,8 +98,6 @@ new_mean = annual.sel(year=slice(mid_year + 1, end_year)).mean("year")
 # 3. Calculate temperature change
 change = (new_mean - old_mean).to_series()
 
-
-# 4. Read pixel coordinates from metadata
 # 4a. Read pixel coordinates from metadata
 while True:
     metadata_path = input("Enter the full path to your metadata CSV file: ").strip().strip('"').strip("'")
