@@ -2,6 +2,13 @@
 
 Group 4 · Environmental Programming · VUB / IUPWARE · 2026–2027
 
+This project investigates how extreme temperatures in Belgium
+have changed between 1960 and 2024. Using daily temperature
+observations and global mean surface temperature anomalies,
+we examine regional warming patterns and estimate how climate
+change has affected the likelihood and intensity of selected
+temperature events.
+
 Start with the [Jupyter notebook](Group4_Climate_Change_Belgium.ipynb). It covers all 14 tasks, the bootstrap analysis and the interactive event explorer. It also contains the team's AI-use log, contributions and references.
 
 ## Installation
@@ -26,7 +33,7 @@ conda activate txx-belgium
 jupyter lab
 ```
 
-For later sessions, run only the activation and launch commands. If the notebook shows a different environment name, use `txx-belgium` as defined in the YAML file.
+For later sessions, run only the activation and launch commands.
 
 ## Prepare the data
 
