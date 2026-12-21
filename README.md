@@ -60,7 +60,7 @@ These inputs reproduce the saved comparison of 2019 and 2005. Enter each value s
 
 For the default period, Task 1 should report 780 monthly files and Task 3 should produce 65 annual values. Run the bootstrap cell before using the interactive event explorer. The controls require a running Jupyter kernel.
 
-To run Tasks 1–14 as a standalone script, use `python workingcode.py` from the repository root with `txx-belgium` active. The bootstrap and interactive explorer are in the notebook.
+To run Tasks 1–14 as a standalone script, use `python Group4_Climate_Change_Belgium.py` from the repository root with `txx-belgium` active. The bootstrap and interactive explorer are in the notebook.
 
 ## Repository layout
 
@@ -72,7 +72,7 @@ Group4-Belgian-Climate-Change/
 ├── .gitignore
 ├── gmst_berkeley_preindustrial.csv
 ├── Flowcharts/                       # Diagrams A–D and All_flowcharts.drawio
-├── workingcode.py                    # Standalone analysis for Tasks 1–14
+├── Group4_Climate_Change_Belgium.py   # Standalone analysis for Tasks 1–14
 ├── Documentation/                    # Assignment and background formulas
 ├── Shapefiles/                       # Natural Earth boundary files
 └── climateGrid/                      # Local only, ignored by Git
